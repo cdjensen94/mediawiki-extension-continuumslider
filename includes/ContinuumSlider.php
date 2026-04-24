@@ -1,5 +1,7 @@
 <?php
-
+namespace ContinuumUniverses\ContinuumSlider;
+use MediaWiki\Parser\Parser;
+use MediaWiki\Parser\PPFrame;
 class ContinuumSlider {
     public static function onParserFirstCallInit(Parser $parser) {
         $parser->setHook('slider', [self::class, 'renderSlider']);
@@ -51,7 +53,7 @@ class ContinuumSlider {
     private static function extractSlides($html) {
         $slides = [];
 
-        $doc = new DOMDocument();
+        $doc = new \DOMDocument();
         libxml_use_internal_errors(true);
         $doc->loadHTML('<?xml encoding="UTF-8">' . $html); // Fix for mb_convert_encoding deprecation
         libxml_clear_errors();

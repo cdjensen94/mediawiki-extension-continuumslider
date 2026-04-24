@@ -1,15 +1,20 @@
 {
     "name": "ContinuumSlider",
     "version": "1.0",
-    "author": "Onika, the sweet AI",
+    "author": "Onika, Christian Daniel Jensen",
     "description": "Custom MediaWiki Slider",
     "type": "parserhook",
+    "license-name": "GPL-3.0-or-later",
     "manifest_version": 2,
-    "AutoloadClasses": {
-        "ContinuumSlider": "includes/ContinuumSlider.php"
+    "AutoloadNamespaces": {
+        "ContinuumUniverses\\ContinuumSlider\\": "includes/"
     },
     "Hooks": {
-        "ParserFirstCallInit": "ContinuumSlider::onParserFirstCallInit"
+        "ParserFirstCallInit": "ContinuumUniverses\\ContinuumSlider\\ContinuumSlider::onParserFirstCallInit",
+        "Registration": "ContinuumUniverses\\ContinuumSlider\\Hooks::onRegistration"
+    },
+    "ContinuumPoweredByBadges": {
+	    "value": true
     },
     "ResourceModules": {
         "ext.ContinuumSlider": {
